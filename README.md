@@ -26,26 +26,32 @@
 MicroserviceChassis/
 ├── src/
 │   ├── Microservice.Platform.Hosting/       # Core chassis library (.NET 10)
+│   │   ├── Api/                             # OpenAPI, Scalar UI, Versioning
+│   │   ├── Configuration/                   # MicroserviceOptions & startup validators
+│   │   ├── Correlation/                     # Context accessor, middleware & delegating handler
+│   │   ├── Exceptions/                      # ProblemDetails exception handler & domain exceptions
+│   │   ├── Extensions/                      # WebApplicationBuilder & HostApplicationBuilder extensions
+│   │   ├── Health/                          # Liveness & readiness probes
+│   │   ├── Logging/                         # Serilog configuration & enrichers
+│   │   ├── Messaging/                       # MassTransit bus registration & endpoints
+│   │   ├── Observability/                   # OpenTelemetry tracing & metrics
+│   │   ├── Resilience/                      # Polly v8 resilient HttpClient builder
+│   │   └── Security/                        # JWT Bearer authentication
 │   └── Sample.Orders.Contracts/             # Shared message contracts & domain events (.NET 10)
 │       ├── Events.cs                        # OrderSubmittedEvent, OrderProcessedEvent
 │       └── Dtos.cs                          # CreateOrderRequest, OrderResponse
-│       ├── Api/                             # OpenAPI, Scalar UI, Versioning
-│       ├── Configuration/                   # MicroserviceOptions & startup validators
-│       ├── Correlation/                     # Context accessor, middleware & delegating handler
-│       ├── Exceptions/                      # ProblemDetails exception handler & domain exceptions
-│       ├── Extensions/                      # WebApplicationBuilder & HostApplicationBuilder extensions
-│       ├── Health/                          # Liveness & readiness probes
-│       ├── Logging/                         # Serilog configuration & enrichers
-│       ├── Messaging/                       # MassTransit bus registration & endpoints
-│       ├── Observability/                   # OpenTelemetry tracing & metrics
-│       ├── Resilience/                      # Polly v8 resilient HttpClient builder
-│       └── Security/                        # JWT Bearer authentication
 ├── samples/
 │   ├── Sample.Orders.Api/                   # Minimal API microservice consuming the chassis
 │   ├── Sample.Notifications.Worker/         # Headless MassTransit notification worker
 │   └── Sample.OrderProcessor.Worker/        # Headless MassTransit order processor worker
-└── tests/
-    └── Microservice.Platform.Hosting.Tests/ # Unit test suite
+├── tests/
+│   └── Microservice.Platform.Hosting.Tests/ # Unit test suite
+├── docker-compose.yml                       # Local RabbitMQ broker container
+├── Microservice.Platform.Hosting.sln        # Visual Studio / .NET solution file
+├── Directory.Build.props                    # Shared build properties
+├── global.json                              # .NET SDK pinning
+├── nuget.config                             # Package source configuration
+└── .gitignore                               # Git ignore configuration
 ```
 
 ---
