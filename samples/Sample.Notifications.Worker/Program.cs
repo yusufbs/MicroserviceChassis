@@ -2,6 +2,7 @@ using MassTransit;
 using Microservice.Platform.Hosting.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Sample.Orders.Contracts;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -16,9 +17,6 @@ builder.AddMicroserviceWorkerChassis(chassis =>
 
 var host = builder.Build();
 host.Run();
-
-// Domain message contract
-public record OrderSubmittedEvent(Guid OrderId, string CustomerId, decimal Amount, DateTime CreatedAtUtc);
 
 // MassTransit consumer
 public class OrderSubmittedConsumer : IConsumer<OrderSubmittedEvent>

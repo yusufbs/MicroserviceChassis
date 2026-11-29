@@ -25,7 +25,10 @@
 ```
 MicroserviceChassis/
 ├── src/
-│   └── Microservice.Platform.Hosting/       # Core chassis library (.NET 10)
+│   ├── Microservice.Platform.Hosting/       # Core chassis library (.NET 10)
+│   └── Sample.Orders.Contracts/             # Shared message contracts & domain events (.NET 10)
+│       ├── Events.cs                        # OrderSubmittedEvent, OrderProcessedEvent
+│       └── Dtos.cs                          # CreateOrderRequest, OrderResponse
 │       ├── Api/                             # OpenAPI, Scalar UI, Versioning
 │       ├── Configuration/                   # MicroserviceOptions & startup validators
 │       ├── Correlation/                     # Context accessor, middleware & delegating handler
@@ -39,7 +42,8 @@ MicroserviceChassis/
 │       └── Security/                        # JWT Bearer authentication
 ├── samples/
 │   ├── Sample.Orders.Api/                   # Minimal API microservice consuming the chassis
-│   └── Sample.Notifications.Worker/         # Headless MassTransit consumer worker
+│   ├── Sample.Notifications.Worker/         # Headless MassTransit notification worker
+│   └── Sample.OrderProcessor.Worker/        # Headless MassTransit order processor worker
 └── tests/
     └── Microservice.Platform.Hosting.Tests/ # Unit test suite
 ```

@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Microservice.Platform.Hosting\Microservice.Platform.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Sample.Orders.Contracts\Sample.Orders.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

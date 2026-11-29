@@ -1,6 +1,7 @@
 using MassTransit;
 using Microservice.Platform.Hosting.Exceptions;
 using Microservice.Platform.Hosting.Extensions;
+using Sample.Orders.Contracts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -71,11 +72,6 @@ ordersGroup.MapGet("/{id:guid}", (Guid id) =>
 .ProducesProblem(StatusCodes.Status404NotFound);
 
 app.Run();
-
-// Domain contracts
-public record CreateOrderRequest(string CustomerId, decimal Amount, List<string> Items);
-public record OrderResponse(Guid OrderId, string CustomerId, decimal Amount, string Status);
-public record OrderSubmittedEvent(Guid OrderId, string CustomerId, decimal Amount, DateTime CreatedAtUtc);
 
 // Sample resilient client interface and dummy implementation
 public interface IPaymentGatewayClient
