@@ -42,11 +42,14 @@ MicroserviceChassis/
 │       └── Dtos.cs                          # CreateOrderRequest, OrderResponse
 ├── samples/
 │   ├── Sample.Orders.Api/                   # Minimal API microservice consuming the chassis
+│   ├── Catalog.Api/                         # Sample product catalog Minimal API microservice
 │   ├── Sample.Notifications.Worker/         # Headless MassTransit notification worker
-│   └── Sample.OrderProcessor.Worker/        # Headless MassTransit order processor worker
+│   ├── Sample.OrderProcessor.Worker/        # Headless MassTransit order processor worker
+│   └── Billing.Worker/                      # Headless MassTransit billing & invoicing worker
 ├── tests/
 │   └── Microservice.Platform.Hosting.Tests/ # Unit test suite
 ├── docker-compose.yml                       # Local RabbitMQ broker container
+├── ARCHITECTURE.md                          # Architecture diagrams & data flow specs
 ├── Microservice.Platform.Hosting.sln        # Visual Studio / .NET solution file
 ├── Directory.Build.props                    # Shared build properties
 ├── global.json                              # .NET SDK pinning
